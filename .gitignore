@@ -1,0 +1,113 @@
+# FM24 x PES 2013 Career Bridge
+# Game data, saves, generated state and secrets never belong in Git.
+
+# --- Game binaries, saves, databases and dumps ---
+*.fm
+*.bin
+*.img
+*.dmp
+*.exe
+*.dll
+*.jar
+*.sav
+*.dat
+*.db
+*.sqlite
+*.sqlite3
+*.psd
+*.psd.txt
+*.7z
+*.rar
+*.zip
+
+# Screenshots and images are not committed. If a reviewed documentation image
+# is needed later, add an explicit negation for that exact file.
+*.png
+*.jpg
+*.jpeg
+*.webp
+
+# --- Local game settings ---
+settings.dat
+settings.dat.*
+*.settings
+
+# --- Project working state, backups, diagnostics and generated outputs ---
+work/
+backup/
+artifacts/
+diagnostics/
+match_packages/
+sources/
+
+# --- Real FM24 career exports and user-specific data ---
+data/EDIT.base.bin
+data/fm_export_raw.json
+data/pes_id_map.json
+data/pes_id_map.real.json
+data/pes_team_map.json
+data/nation_names.template.csv
+data/local/
+fm_export.json
+players_normalized.json
+converted_players.json
+team_roster.csv
+fixtures/rostov_vs_krasnodar.mock.json
+fixtures/local/
+
+# --- Reports: raw reports stay local; only a reviewed README may be tracked ---
+reports/*
+!reports/README.md
+
+# --- Diagnostic and verification scripts tied to local working data ---
+scripts/diagnostics/
+scripts/check_stack.py
+scripts/search_pointer.py
+scripts/show_pes_stack.py
+scripts/inspect_*.js
+scripts/inspect_*.py
+scripts/make_v05_variants.js
+scripts/verify_v05_fix.js
+scripts/verify_working_edit.js
+minidump_analysis.json
+
+# --- CSV exports ---
+# Local exports are ignored. To track a specific reviewed example, add an
+# explicit negation for that exact file after review, e.g.:
+# !data/example_pool.csv
+*.csv
+
+# --- Temporary files and caches ---
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.coverage
+coverage/
+.nyc_output/
+*.log
+*.tmp
+*.bak
+*.orig
+*.swp
+.DS_Store
+Thumbs.db
+
+# --- Secrets and local configuration ---
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.token
+credentials*
+secrets*
+.npmrc
+.pypirc
+*.local
+*.local.json
+.vscode/
+.idea/

@@ -1,0 +1,10 @@
+{
+  "name": "fm24-pes-bridge-v0.1",
+  "version": "0.1.0",
+  "private": true,
+  "description": "FM24 save -> PES 2013 PSD conversion prototype",
+  "scripts": {
+    "build": "node scripts/build_bridge.js",
+    "test": "node --test tests/conversion.test.js tests/match_package.test.js tests/pes_adapter.test.js tests/pool_mapping.test.js tests/record_initialization.test.js"
+  }
+}

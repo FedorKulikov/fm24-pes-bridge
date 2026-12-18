@@ -1,0 +1,18 @@
+{
+  "schema": "fm24-pes-bridge/pes-team-map/v0.1",
+  "note": "Example only. Copy to data/pes_team_map.json and replace with your own club mapping. Do not commit the real local mapping.",
+  "teams": {
+    "900001": {
+      "club_name": "FC Example Home",
+      "pes_team_id": 100,
+      "original_pes_name": "EXAMPLE HOME",
+      "status": "example"
+    },
+    "900002": {
+      "club_name": "FC Example Away",
+      "pes_team_id": 101,
+      "original_pes_name": "EXAMPLE AWAY",
+      "status": "example"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "fm24-pes-bridge/dependencies/v1",
+  "strategy": "manifest-with-pinned-commits",
+  "notes": [
+    "Dependency source trees are fetched separately into sources/ and are not tracked by this repository.",
+    "No fetch script is included in this stage; see docs/dependencies.md for manual instructions.",
+    "FM24 Match Harness is an external tool and is not part of this repository."
+  ],
+  "dependencies": {
+    "fm-to-pes2013": {
+      "url": "https://github.com/codiletser/fm-to-pes2013.git",
+      "commit": "f0b5ae18979f076e01704ca5c8635fa6e85c15be",
+      "path": "sources/fm-to-pes2013",
+      "role": "runtime",
+      "required": true,
+      "license": "Apache-2.0",
+      "usage": "Core FM -> PES conversion is loaded by scripts/build_bridge.js via sources/fm-to-pes2013/test/helpers/load.js"
+    },
+    "fm-open-scout": {
+      "url": "https://github.com/YanivGabay/fm-open-scout.git",
+      "commit": "f526f4a4fe839296b7a9a47437ba5632b21b2802",
+      "path": "sources/fm-open-scout",
+      "role": "export-tool",
+      "required": false,
+      "license": "MIT",
+      "usage": "Read-only FM24 save parser used to produce data/fm_export_raw.json; it is not imported by the bridge scripts at runtime"
+    },
+    "PES-13-EDITOR": {
+      "url": "https://github.com/PES-GANG/PES-13-EDITOR.git",
+      "commit": "fbb5ad0b838e3237a1d79b55252c7a8b725faa92",
+      "path": "sources/PES-13-EDITOR",
+      "role": "reference",
+      "required": false,
+      "license": "GPL-3.0",
+      "usage": "Reference implementation and format documentation for PES 2013 EDIT.bin; not executed by the bridge"
+    }
+  },
+  "external": {
+    "fm24-harness": {
+      "url": "https://github.com/PhilipArmstead/FM-24-Match-Harness.git",
+      "commit": "fdb79015392cb9ffb3a1e97345628c2538eaf0a7",
+      "role": "external-tool",
+      "license": "GPL-3.0-or-later",
+      "note": "Kept outside this repository. Local modifications (for example --safe) must be preserved separately in the harness repository or as a patch."
+    }
+  }
+}
