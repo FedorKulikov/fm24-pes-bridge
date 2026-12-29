@@ -5,5 +5,5 @@ add_library(${PROJECT_NAME} SHARED
     "ucloverlay.h"
 )
 
-target_link_libraries(${PROJECT_NAME} PRIVATE gdi32)
+target_link_libraries(${PROJECT_NAME} gdi32)
 register_module(${PROJECT_NAME})
