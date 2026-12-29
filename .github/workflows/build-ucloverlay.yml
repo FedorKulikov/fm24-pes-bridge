@@ -1,0 +1,73 @@
+name: Build PES 2013 UCL native overlay
+
+on:
+  push:
+    branches:
+      - feature/ucl-native-overlay-ci
+    paths:
+      - "native/kitserver-ucloverlay/**"
+      - ".github/workflows/build-ucloverlay.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-x86:
+    runs-on: windows-2022
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+        with:
+          path: project
+
+      - name: Checkout Kitserver 13.4.0.0
+        uses: actions/checkout@v4
+        with:
+          repository: NiklasOff/kitserver
+          ref: v13.4.0.0
+          path: kitserver-src
+
+      - name: Inject UCL module into Kitserver CMake tree
+        shell: pwsh
+        run: |
+          $source = Join-Path $env:GITHUB_WORKSPACE "project/native/kitserver-ucloverlay"
+          $target = Join-Path $env:GITHUB_WORKSPACE "kitserver-src/src/ucloverlay"
+          New-Item -ItemType Directory -Force -Path $target | Out-Null
+          Copy-Item (Join-Path $source "*") $target -Recurse -Force
+          $rootCmake = Join-Path $env:GITHUB_WORKSPACE "kitserver-src/CMakeLists.txt"
+          $content = Get-Content $rootCmake -Raw
+          if ($content -notmatch 'add_subdirectory\(src/ucloverlay\)') {
+            Add-Content -Path $rootCmake -Value "`r`nadd_subdirectory(src/ucloverlay)`r`n"
+          }
+
+      - name: Configure x86 Release
+        run: cmake -S kitserver-src -B kitserver-build -A Win32
+
+      - name: Build UCL overlay
+        run: cmake --build kitserver-build --config Release --target ucloverlay --parallel 2
+
+      - name: Package native module
+        shell: pwsh
+        run: |
+          $dll = Get-ChildItem -Path (Join-Path $env:GITHUB_WORKSPACE "kitserver-build") -Filter "ucloverlay.dll" -Recurse |
+            Select-Object -First 1
+          if (-not $dll) {
+            throw "ucloverlay.dll was not produced by the CMake build."
+          }
+          $out = Join-Path $env:GITHUB_WORKSPACE "ucloverlay-package"
+          New-Item -ItemType Directory -Force -Path $out | Out-Null
+          Copy-Item $dll.FullName (Join-Path $out "ucloverlay.dll")
+          Copy-Item (Join-Path $env:GITHUB_WORKSPACE "project/native/kitserver-ucloverlay/README_RU.md") (Join-Path $out "README_RU.md")
+          $hash = (Get-FileHash (Join-Path $out "ucloverlay.dll") -Algorithm SHA256).Hash
+          "DLL_SHA256=$hash" | Out-File (Join-Path $out "SHA256.txt") -Encoding utf8
+          "DLL_PATH=$($dll.FullName)" | Out-File (Join-Path $out "SHA256.txt") -Append -Encoding utf8
+          Compress-Archive -Path (Join-Path $out "*") -DestinationPath (Join-Path $env:GITHUB_WORKSPACE "PES2013_UCL_Native_DLL.zip") -Force
+
+      - name: Upload compiled DLL package
+        uses: actions/upload-artifact@v4
+        with:
+          name: PES2013-UCL-Native-DLL-x86
+          path: PES2013_UCL_Native_DLL.zip
+          if-no-files-found: error
+          retention-days: 30
